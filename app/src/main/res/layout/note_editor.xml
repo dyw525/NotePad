@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".NoteEditor"
+    android:background="@color/gray_50">
+
+    <!-- 顶部操作栏（替代原有简易栏） -->
+    <LinearLayout
+        android:id="@+id/top_actionbar"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/white"
+        android:elevation="2dp"
+        android:paddingHorizontal="16dp"
+        android:gravity="center_vertical">
+
+        <!-- 保存按钮 -->
+        <ImageButton
+            android:id="@+id/btn_save"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/ic_menu_save"
+            android:contentDescription="保存笔记"
+            android:background="@color/white"
+            android:tint="@color/blue_500"/>
+
+        <!-- 标题输入框 -->
+        <EditText
+            android:id="@+id/et_note_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="16dp"
+            android:hint="笔记标题"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:background="@null"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="@color/black"/>
+
+        <!-- 删除按钮 -->
+        <ImageButton
+            android:id="@+id/btn_delete"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:contentDescription="删除笔记"
+            android:background="@color/white"
+            android:src="@drawable/ic_menu_delete"
+            android:tint="@color/red_500"/>
+    </LinearLayout>
+
+    <!-- 内容输入区（带圆角卡片样式） -->
+    <LinearLayout
+        app:layout_constraintTop_toBottomOf="@+id/top_actionbar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="16dp">
+
+
+        <EditText
+            android:id="@+id/et_note_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@null"
+            android:paddingLeft="16sp"
+            android:paddingEnd="16dp"
+            android:hint="输入内容..."
+            android:textColorHint="@android:color/darker_gray"
+            android:inputType="textMultiLine"
+            android:padding="16dp"
+            android:gravity="top"
+            android:scrollbars="vertical"
+            android:textColor="@color/gray_600"
+            android:textSize="20sp"
+            />
+    </LinearLayout>
+
+</android.support.constraint.ConstraintLayout>
